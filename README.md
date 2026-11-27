@@ -1,4 +1,4 @@
-# MADERA SMART VES
+# Optiwood
 
 Sistema para optimizar el aprovechamiento de madera: diseñador 3D, inventario, optimización de cortes, plano 2D y reportes. Los datos y las operaciones se guardan en Supabase.
 

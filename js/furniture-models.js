@@ -4,11 +4,18 @@ const MODELS={
   clos:{n:'Clóset Moderno Corredizo + Repisas y Cajoneras',d:[1800,600,2200]},
   estu:{n:'Escritorio Estudio con Alzada Librero y Puerta',d:[1450,600,1650]},
   ger:{n:'Escritorio Gerencial en L con Credenza y Cajonera',d:[1800,1400,750]},
-  vest:{n:'Ropero Vestidor 3 Puertas + Zapatera y Cajones Internos',d:[1650,580,2150]}};
-const LIM={ropm:{L:[1100,1800],D:[450,650],H:[1900,2400]},clos:{L:[1400,2400],D:[500,700],H:[1900,2500]},estu:{L:[1100,1900],D:[500,750],H:[1400,1900]},ger:{L:[1400,2400],D:[1000,1800],H:[720,780]},vest:{L:[1300,2200],D:[450,650],H:[1900,2400]}};
+  vest:{n:'Ropero Vestidor 3 Puertas + Zapatera y Cajones Internos',d:[1650,580,2150]},
+  com:{n:'Cómoda 6 Cajones',d:[1200,480,850]},
+  vel:{n:'Mesa de Noche 2 Cajones',d:[450,400,550]},
+  lib:{n:'Librero con Puertas Inferiores y Repisas',d:[900,320,1800]},
+  tvr:{n:'Rack de TV con Puertas y Cajón Central',d:[1600,420,500]},
+  zap:{n:'Zapatero 2 Puertas con Repisas',d:[800,330,1100]},
+  coc:{n:'Mueble Bajo de Cocina con Cajón y 2 Puertas',d:[1000,580,850]},
+  mes:{n:'Mesa de Comedor con Patas de Tablero',d:[1600,800,750]}};
+const LIM={ropm:{L:[1100,1800],D:[450,650],H:[1900,2400]},clos:{L:[1400,2400],D:[500,700],H:[1900,2500]},estu:{L:[1100,1900],D:[500,750],H:[1400,1900]},ger:{L:[1400,2400],D:[1000,1800],H:[720,780]},vest:{L:[1300,2200],D:[450,650],H:[1900,2400]},com:{L:[900,1500],D:[400,550],H:[750,1000]},vel:{L:[400,600],D:[350,500],H:[450,650]},lib:{L:[600,1400],D:[250,450],H:[1200,2200]},tvr:{L:[1200,2200],D:[350,500],H:[400,650]},zap:{L:[600,1000],D:[280,400],H:[800,1400]},coc:{L:[600,1400],D:[500,650],H:[800,900]},mes:{L:[1200,2200],D:[700,1000],H:[720,780]}};
 const NK={L:'Largo',D:'Profundidad',H:'Altura'},cl=(m,k,v)=>Math.min(LIM[m][k][1],Math.max(LIM[m][k][0],v)),dpf=D=>Math.round(Math.min(D-150,D*.7)/5)*5;
-const OPT={mal:'Maletero superior',pue:'Puertas abatibles',toc:'Módulo tocador / espejo',cjn:'Cajones inferiores',zoc:'Zócalo',fon:'Fondo trasero',cor:'Puertas corredizas',rsu:'Repisas superiores',cme:'Cajonera media (2×2)',mba:'Módulo bajo',alz:'Alzada librero superior',pal:'Puerta de alzada',cdr:'Cajonera derecha',rin:'Repisa inferior',ala:'Ala lateral / Credenza',c3:'Cajonera 3 cajones',fal:'Faldón frontal',rep:'Repisas internas'};
-const MOPT={ropm:['mal','pue','toc','cjn','zoc','fon'],clos:['cor','rsu','cme','mba','zoc','fon'],estu:['alz','pal','cdr','rin','zoc','fon'],ger:['ala','c3','fal','zoc','fon'],vest:['mal','pue','cjn','rep','zoc','fon']};
+const OPT={mal:'Maletero superior',pue:'Puertas abatibles',toc:'Módulo tocador / espejo',cjn:'Cajones inferiores',zoc:'Zócalo',fon:'Fondo trasero',cor:'Puertas corredizas',rsu:'Repisas superiores',cme:'Cajonera media (2×2)',mba:'Módulo bajo',alz:'Alzada librero superior',pal:'Puerta de alzada',cdr:'Cajonera derecha',rin:'Repisa inferior',ala:'Ala lateral / Credenza',c3:'Cajonera 3 cajones',fal:'Faldón frontal',rep:'Repisas internas',tra:'Travesaño central'};
+const MOPT={ropm:['mal','pue','toc','cjn','zoc','fon'],clos:['cor','rsu','cme','mba','zoc','fon'],estu:['alz','pal','cdr','rin','zoc','fon'],ger:['ala','c3','fal','zoc','fon'],vest:['mal','pue','cjn','rep','zoc','fon'],com:['cjn','zoc','fon'],vel:['cjn','zoc','fon'],lib:['pue','rep','zoc','fon'],tvr:['pue','cjn','rep','zoc','fon'],zap:['pue','rep','zoc','fon'],coc:['cjn','pue','rep','zoc','fon'],mes:['tra']};
 const DEP={pal:'alz',c3:'ala'};
 function drawer(a,cx,y,w,h,dp,zf,t,dr,tg,un){
   tg=tg||'cjn';
@@ -110,6 +117,48 @@ function build(m,L,D,H,t,off){
     [0,2].forEach(k=>a('Tubo colgador',[wb-6,25,25],[cb(k),m1-90,zi],{hw:1,cx:1,tg:'rep',dv:[0,.4,0]}));
     for(let i=1;i<=5;i++)a('Repisa',[wb,t,Dd],[cb(1),m0+(m1-m0)*i/6,zi],RP);
     for(let i=1;i<=4;i++)a('Repisa',[wb,t,Dd],[cb(2),m0+i*140,zi],RP);
+  }
+  if(m==='com'){
+    const Wi=L-2*t,wc2=(Wi-t)/2,y0=Zh+t,hd=r5((H-t-y0)/3);
+    carcass();a('División vertical',[t,H-t-y0,Dd],[0,y0+(H-t-y0)/2,zi],{tg:'cjn'});
+    for(let i=1;i<3;i++)a('Entrepaño cajones',[Wi,t,D-bk],[0,y0+i*hd,bk/2],{tg:'cjn'});
+    [-1,1].forEach(k=>{for(let i=0;i<3;i++)drawer(a,k*(t/2+wc2/2),y0+i*hd,wc2,hd,dp,D/2,t,1)});
+  }
+  if(m==='vel'){
+    const Wi=L-2*t,y0=Zh+t,hd=r5((H-t-y0)/2);
+    carcass();a('Entrepaño cajones',[Wi,t,D-bk],[0,y0+hd,bk/2],{tg:'cjn'});
+    for(let i=0;i<2;i++)drawer(a,0,y0+i*hd,Wi,hd,dp,D/2,t,1);
+  }
+  if(m==='lib'){
+    const Wi=L-2*t,y0=Zh+t,ymid=y0+r5(H*.3),dw=(L-9)/2,dx=k=>-L/2+3+dw/2+k*(dw+3),dh=ymid-3-(Zh+3),cyd=(Zh+3+ymid-3)/2,n=Math.max(3,Math.round((H-t-ymid)/330));
+    carcass();a('Entrepaño inferior',[Wi,t,D-bk],[0,ymid+t/2,bk/2],{tg:'pue'});
+    [0,1].forEach(k=>door(dx(k),cyd,dw,dh,D/2,'pue',{hs:k?1:-1,hl:r5(Math.min(dh*.5,300))}));
+    for(let i=1;i<n;i++)a('Repisa',[Wi,t,Dd],[0,ymid+t+(H-t-ymid-t)*i/n,zi],{tg:'rep'});
+  }
+  if(m==='tvr'){
+    const Wi=L-2*t,Wc=r5(Wi*.36),Ws=(Wi-Wc-2*t)/2,y0=Zh+t,dh=H-t-3-(Zh+3),cyd=(Zh+3+H-t-3)/2,hd=r5(dh*.4),xd=Wc/2+t/2,sc=k=>k*(Wc/2+t+Ws/2);
+    carcass();[-1,1].forEach(k=>a('División vertical',[t,H-t-y0,Dd],[k*xd,y0+(H-t-y0)/2,zi]));
+    [-1,1].forEach(k=>door(sc(k),cyd,Ws+t-4,dh,D/2,'pue',{hs:k,hl:r5(Math.min(dh*.5,300))}));
+    a('Entrepaño cajones',[Wc,t,D-bk],[0,y0+hd+t/2,bk/2],{tg:'cjn'});drawer(a,0,y0,Wc,hd,dp,D/2,t,1);
+    a('Repisa',[Wc,t,Dd],[0,y0+hd+t+(H-t-y0-hd-t)/2,zi],{tg:'rep'});
+  }
+  if(m==='zap'){
+    const Wi=L-2*t,y0=Zh+t,dw=(L-9)/2,dx=k=>-L/2+3+dw/2+k*(dw+3),n=Math.max(3,Math.round((H-t-y0)/200));
+    carcass();
+    [0,1].forEach(k=>door(dx(k),(Zh+H)/2,dw,H-Zh-6,D/2,'pue',{hs:k?1:-1,hl:r5(Math.min((H-Zh)*.35,500))}));
+    for(let i=1;i<n;i++)a('Repisa',[Wi,t,Dd],[0,y0+(H-t-y0)*i/n,zi],{tg:'rep'});
+  }
+  if(m==='coc'){
+    const Wi=L-2*t,y0=Zh+t,hd=r5(H*.16),ydr=H-t-hd,ysh=ydr-t,dw=(L-9)/2,dx=k=>-L/2+3+dw/2+k*(dw+3),dh=ysh-3-(Zh+3),cyd=(Zh+3+ysh-3)/2;
+    carcass();drawer(a,0,ydr,Wi,hd,dp,D/2,t,1);a('Entrepaño cajones',[Wi,t,D-bk],[0,ysh+t/2,bk/2],{tg:'cjn'});
+    [0,1].forEach(k=>door(dx(k),cyd,dw,dh,D/2,'pue',{hs:k?1:-1,hl:r5(Math.min(dh*.4,300))}));
+    a('Repisa',[Wi,t,Dd],[0,y0+(ysh-y0)/2,zi],{tg:'rep'});
+  }
+  if(m==='mes'){
+    const lx=L/2-120,Dp=D-200;
+    a('Tapa',[L,t,D],[0,H-t/2,0]);
+    [-1,1].forEach(k=>a('Lateral',[t,H-t,Dp],[k*lx,(H-t)/2,0]));
+    a('Travesaño',[2*lx-t,100,t],[0,H-t-50,0],{tg:'tra'});
   }
   return P;
 }
